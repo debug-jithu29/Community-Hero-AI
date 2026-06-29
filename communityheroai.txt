@@ -1,0 +1,2 @@
+To start the server 
+npx -y serve . -l 3000

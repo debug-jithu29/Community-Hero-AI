@@ -1,0 +1,158 @@
+/* animations.css — Keyframes, transitions, entrance effects */
+
+/* ── Entrance animations ─────────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Staggered children ──────────────────────────────────────────────────── */
+.stagger > * { animation: fadeInUp 0.5s ease both; }
+.stagger > *:nth-child(1)  { animation-delay: 0.05s; }
+.stagger > *:nth-child(2)  { animation-delay: 0.10s; }
+.stagger > *:nth-child(3)  { animation-delay: 0.15s; }
+.stagger > *:nth-child(4)  { animation-delay: 0.20s; }
+.stagger > *:nth-child(5)  { animation-delay: 0.25s; }
+.stagger > *:nth-child(6)  { animation-delay: 0.30s; }
+.stagger > *:nth-child(7)  { animation-delay: 0.35s; }
+.stagger > *:nth-child(8)  { animation-delay: 0.40s; }
+
+/* ── Hero section animation ──────────────────────────────────────────────── */
+.hero-badge    { animation: fadeInDown 0.6s ease 0.1s both; }
+.hero-title    { animation: fadeInUp 0.7s ease 0.2s both; }
+.hero-sub      { animation: fadeInUp 0.7s ease 0.35s both; }
+.hero-btns     { animation: fadeInUp 0.7s ease 0.5s both; }
+
+/* ── Stats counter animation ─────────────────────────────────────────────── */
+.stat-number { animation: countUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.stats-bar .stat-cell:nth-child(1) .stat-number { animation-delay: 0.1s; }
+.stats-bar .stat-cell:nth-child(2) .stat-number { animation-delay: 0.2s; }
+.stats-bar .stat-cell:nth-child(3) .stat-number { animation-delay: 0.3s; }
+.stats-bar .stat-cell:nth-child(4) .stat-number { animation-delay: 0.4s; }
+
+/* ── Scroll reveal ───────────────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Satellite orbit loader ─────────────────────────────────────────────── */
+.sat-orbit {
+  width: 48px; height: 48px; border-radius: 50%;
+  border: 3px solid rgba(6,182,212,0.2);
+  border-top-color: var(--cyan);
+  animation: orbitSpin 1.2s linear infinite;
+  display: inline-block;
+}
+@keyframes orbitSpin { to { transform: rotate(360deg); } }
+
+/* ── Shimmer loading skeleton ─────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg,
+    rgba(255,255,255,0.04) 25%,
+    rgba(255,255,255,0.08) 50%,
+    rgba(255,255,255,0.04) 75%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* ── Glow pulse on primary elements ─────────────────────────────────────── */
+.glow-pulse {
+  animation: glowPulse 2.5s ease-in-out infinite;
+}
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(124,58,237,0.3); }
+  50%       { box-shadow: 0 0 40px rgba(124,58,237,0.6), 0 0 80px rgba(124,58,237,0.2); }
+}
+
+/* ── Float animation ─────────────────────────────────────────────────────── */
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* ── Gradient text animation ─────────────────────────────────────────────── */
+.gradient-text-anim {
+  background: linear-gradient(270deg, var(--primary-light), var(--cyan), var(--amber), var(--primary-light));
+  background-size: 300% 100%;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  animation: gradientShift 5s ease infinite;
+}
+@keyframes gradientShift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+/* ── XP gain flash ───────────────────────────────────────────────────────── */
+@keyframes xpFlash {
+  0%   { color: var(--amber); transform: scale(1.2); }
+  100% { color: var(--text-primary); transform: scale(1); }
+}
+.xp-flash { animation: xpFlash 0.5s ease forwards; }
+
+/* ── Card hover lift with glow ───────────────────────────────────────────── */
+.hover-lift {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(124,58,237,0.2), 0 0 0 1px rgba(124,58,237,0.2);
+}
+
+/* ── Tab switch glow ─────────────────────────────────────────────────────── */
+.nav-tab.active::after {
+  content: '';
+  position: absolute; bottom: -1px; left: 50%; transform: translateX(-50%);
+  width: 40%; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  border-radius: 1px;
+  animation: tabUnderline 0.3s ease;
+}
+.nav-tab { position: relative; }
+@keyframes tabUnderline { from { opacity: 0; width: 0; } to { opacity: 1; width: 40%; } }
+
+/* ── Satellite scan ring ─────────────────────────────────────────────────── */
+@keyframes scanRing {
+  0%   { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+.scan-ring {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid var(--cyan);
+  animation: scanRing 1.5s ease-out infinite;
+}
+
+/* ── Number odometer effect ─────────────────────────────────────────────── */
+@keyframes numberFlip {
+  0%   { transform: rotateX(90deg); opacity: 0; }
+  100% { transform: rotateX(0deg); opacity: 1; }
+}
+.number-flip { animation: numberFlip 0.5s ease; }
